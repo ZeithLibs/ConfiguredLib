@@ -1,7 +1,5 @@
-import org.zeith.libs.configured.io.UnsafeHax;
-import org.zeith.libs.configured.struct.*;
-
-import java.util.Arrays;
+import dev.zeith.libs.configured.io.UnsafeHax;
+import dev.zeith.libs.configured.struct.*;
 
 public class TestConfigStructure
 {

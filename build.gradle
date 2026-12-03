@@ -1,82 +1,67 @@
 plugins {
     id 'java'
-    id 'maven-publish'
+    id "com.vanniktech.maven.publish" version "0.37.0"
 }
 
-group 'org.zeith'
+group = 'dev.zeith.libs'
+description = "A Java utility library providing a simple and extensible config system."
 
-repositories {
-    mavenCentral()
-    maven {
-        name = "Zeitheron Maven"
-        url = "https://maven.zeith.org"
+java {
+    withSourcesJar()
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVersion)
     }
 }
 
+repositories {
+    mavenCentral()
+}
+
 dependencies {
-    implementation "org.zeith.libs:TupleLib:$tuple_lib"
+    implementation "dev.zeith.libs:ArityLib:$arityLib"
+    compileOnly "org.jetbrains:annotations:$jbAnnotation"
+    compileOnly "org.projectlombok:lombok:$lombok"
+    annotationProcessor "org.projectlombok:lombok:$lombok"
 
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 test {
     useJUnitPlatform()
 }
 
-tasks.register('shadedJar', Jar) {
-    manifest.from jar.manifest
-    classifier = 'shaded'
-    from {
-        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
-    } {
-        exclude "META-INF/*.SF"
-        exclude "META-INF/*.DSA"
-        exclude "META-INF/*.RSA"
-    }
-    with jar
-}
+mavenPublishing {
+    publishToMavenCentral()
 
-tasks.register('srcJar', Jar) {
-    dependsOn classes
-    from sourceSets.main.allSource
-    classifier = 'sources'
-}
+    signAllPublications()
 
-tasks.register('javadocJar', Jar) {
-    dependsOn classes
-    from javadoc
-    classifier = 'javadoc'
-}
+    coordinates(group, 'ConfiguredLib', version)
 
-artifacts {
-    archives shadedJar
-    archives srcJar
-    archives javadocJar
-}
+    pom {
+        name = 'ConfiguredLib'
+        description = 'A Java utility library providing a simple and extensible config system.'
+        url = 'https://github.com/ZeithLibs/ConfiguredLib'
 
-publishing {
-    publications {
-        maven(MavenPublication) {
-            groupId = 'org.zeith.libs'
-            artifactId = 'Configured'
-            from components.java
-
-            pom {
-                name = 'Configured'
-                description = 'Configuration library.'
-                dependencies {
-                    implementation "org.zeith.libs:TupleLib:$tuple_lib"
-                }
+        licenses {
+            license {
+                name = 'Zeith Standard Free License'
+                url = 'https://zeith.dev/license/zsfl'
             }
-
-            artifact srcJar
-            artifact javadocJar
         }
-    }
-    repositories {
-        maven {
-            url System.env.MAVEN_URL
+
+        scm {
+            connection = 'scm:git:git://github.com/ZeithLibs/ConfiguredLib.git'
+            developerConnection = 'scm:git:ssh://git@github.com/ZeithLibs/ConfiguredLib.git'
+            url = 'https://github.com/ZeithLibs/ConfiguredLib'
+        }
+
+        developers {
+            developer {
+                id = 'zeith'
+                name = 'Zeith'
+            }
         }
     }
 }

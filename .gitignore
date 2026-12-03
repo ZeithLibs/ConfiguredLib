@@ -8,6 +8,10 @@ build/
 .idea/modules.xml
 .idea/jarRepositories.xml
 .idea/compiler.xml
+.idea/workspace.xml
+.idea/vcs.xml
+.idea/gradle.xml
+.idea/uiDesigner.xml
 .idea/libraries/
 *.iws
 *.iml
@@ -16,27 +20,8 @@ out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-
-### VS Code ###
-.vscode/
+### TEST STUFF ###
+run
 
 ### Mac OS ###
 .DS_Store
