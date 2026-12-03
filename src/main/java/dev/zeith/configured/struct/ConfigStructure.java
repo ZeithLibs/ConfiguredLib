@@ -2,10 +2,10 @@ package dev.zeith.configured.struct;
 
 import dev.zeith.arity.Tuples;
 import dev.zeith.arity.tuples.Tuple3;
-import dev.zeith.configured.ConfiguredLib;
 import dev.zeith.configured.struct.mappers.*;
-import dev.zeith.configured.types.*;
 import dev.zeith.configured.struct.reflection.IField;
+import dev.zeith.configured.types.*;
+import org.jetbrains.annotations.*;
 
 import java.lang.reflect.*;
 import java.math.*;
@@ -43,6 +43,7 @@ public class ConfigStructure
 	}
 	
 	@SuppressWarnings("unchecked")
+	@Nullable
 	public static <A extends ConfigElement<A>, T> ITokenMapper<A, T> getToken(Class<T> type)
 	{
 		if(type.isArray())
@@ -85,14 +86,12 @@ public class ConfigStructure
 	
 	@SuppressWarnings({
 			"rawtypes",
-			"unchecked",
-			"RedundantCast"
+			"unchecked"
 	})
-	private static <T> void loadField(IField<T> field, String name, ConfigObject<?> obj, boolean setDefault)
+	private static <T> void loadField(final IField<T> field, final String name, final ConfigObject<?> obj, boolean setDefault)
 	{
-		var tup = obtain(field, name, obj);
-		
-		if(tup == null)
+		ITokenMapper<?, T> mapper = getToken(field.getType());
+		if(mapper == null)
 		{
 			var b = field.get();
 			if(Modifier.isFinal(field.getModifiers()) && b != null)
@@ -105,16 +104,16 @@ public class ConfigStructure
 			return;
 		}
 		
+		var tup = obtain(mapper, name, obj);
 		field.annotation(Comment.class).map(Comment::value).ifPresent(tup.a()::withComment);
-		if(setDefault)
-			((ITokenMapper) tup.c()).defaultValue(tup.a(), field, field.get());
-		field.set(obtain(field, name, obj).b());
+		if(setDefault) ((ITokenMapper) tup.c()).defaultValue(tup.a(), field, field.get());
+		
+		field.set(obtain(mapper, name, obj).b());
 	}
 	
-	private static <A extends ConfigElement<A>, T> Tuple3.Mutable3<A, T, ITokenMapper<A, T>> obtain(IField<T> field, String name, ConfigObject<?> obj)
+	@NotNull
+	private static <A extends ConfigElement<A>, T> Tuple3.Mutable3<A, T, ITokenMapper<A, T>> obtain(@NotNull ITokenMapper<A, T> mapper, String name, ConfigObject<?> obj)
 	{
-		ITokenMapper<A, T> mapper = getToken(field.getType());
-		if(mapper == null) return null;
 		var a = obj.getElement(mapper.getToken(), name);
 		return Tuples.mutable(a, mapper.apply(a), mapper);
 	}

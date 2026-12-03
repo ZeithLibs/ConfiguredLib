@@ -1,5 +1,7 @@
 package dev.zeith.configured.struct.reflection;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.util.Optional;
@@ -12,7 +14,7 @@ public interface IField<T>
 	
 	T get();
 	
-	void set(T value);
+	void set(@Nullable T value);
 	
 	String getName();
 	
