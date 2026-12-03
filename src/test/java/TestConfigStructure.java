@@ -1,5 +1,5 @@
-import dev.zeith.libs.configured.io.UnsafeHax;
-import dev.zeith.libs.configured.struct.*;
+import dev.zeith.configured.io.UnsafeHax;
+import dev.zeith.configured.struct.*;
 
 public class TestConfigStructure
 {

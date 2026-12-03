@@ -1,7 +1,7 @@
-import dev.zeith.libs.configured.ConfiguredLib;
-import dev.zeith.libs.configured.data.*;
-import dev.zeith.libs.configured.io.buf.*;
-import dev.zeith.libs.configured.struct.ConfigStructure;
+import dev.zeith.configured.ConfiguredLib;
+import dev.zeith.configured.data.*;
+import dev.zeith.configured.io.buf.*;
+import dev.zeith.configured.struct.ConfigStructure;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
