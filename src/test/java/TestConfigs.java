@@ -65,10 +65,12 @@ public class TestConfigs
 		Files.write(runDir.resolve("DEMO CONFIG FILE.bin"), WritingBuf.encode(cfg::toBuffer));
 		
 		System.out.println("Wrote configs to binary file. Reading...");
-		cfg = ConfiguredLib.createInMemory(new NioByteBuf(ByteBuffer.wrap(Files.readAllBytes(runDir.resolve("DEMO CONFIG FILE.bin")))));
+		System.out.println(ConfiguredLib.createInMemory(new NioByteBuf(ByteBuffer.wrap(Files.readAllBytes(runDir.resolve("DEMO CONFIG FILE.bin"))))));
 		
-		System.out.println(cfg);
-		
+		System.out.println();
+		System.out.println();
+		System.out.println("Testing structure-based configs:");
+		cfg = ConfiguredLib.create(runDir.resolve("TestConfigStructure.cfg"), true);
 		var struct = ConfigStructure.createConfig(TestConfigStructure::new, cfg, true);
 		System.out.println(struct);
 		

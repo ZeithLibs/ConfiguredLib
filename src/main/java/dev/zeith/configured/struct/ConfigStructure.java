@@ -97,7 +97,7 @@ public class ConfigStructure
 			var b = field.get();
 			if(Modifier.isFinal(field.getModifiers()) && b != null)
 			{
-				var sub = obj.getElement(ConfiguredLib.CATEGORY, name);
+				var sub = obj.getCategory(name);
 				field.annotation(Comment.class).map(Comment::value).ifPresent(sub::withComment);
 				apply(b, sub, setDefault);
 			}

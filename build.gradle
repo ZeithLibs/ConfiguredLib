@@ -20,8 +20,11 @@ repositories {
 dependencies {
     implementation "dev.zeith.libs:ArityLib:$arityLib"
     compileOnly "org.jetbrains:annotations:$jbAnnotation"
+
     compileOnly "org.projectlombok:lombok:$lombok"
     annotationProcessor "org.projectlombok:lombok:$lombok"
+    testCompileOnly "org.projectlombok:lombok:$lombok"
+    testAnnotationProcessor "org.projectlombok:lombok:$lombok"
 
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'

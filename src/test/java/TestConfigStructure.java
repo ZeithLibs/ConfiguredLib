@@ -1,6 +1,7 @@
-import dev.zeith.configured.io.UnsafeHax;
 import dev.zeith.configured.struct.*;
+import lombok.ToString;
 
+@ToString
 public class TestConfigStructure
 {
 	@Category("new category")
@@ -11,6 +12,7 @@ public class TestConfigStructure
 	@EntryString("test\n\tstring\n\\\tvalue")
 	public String testString;
 	
+	@ToString
 	public static class Sub1
 	{
 		@EntryString("reeee")
@@ -29,24 +31,5 @@ public class TestConfigStructure
 				{ 0L },
 				{ 5L, 6L }
 		};
-		
-		@Override
-		public String toString()
-		{
-			return "Sub1{" +
-					"test2='" + test2 + '\'' +
-					", testInt=" + testInt +
-					", longArray=" + UnsafeHax.toString(longArray) +
-					'}';
-		}
-	}
-	
-	@Override
-	public String toString()
-	{
-		return "TestConfigStructure{" +
-				"newCategory=" + newCategory +
-				", testString='" + testString + '\'' +
-				'}';
 	}
 }
